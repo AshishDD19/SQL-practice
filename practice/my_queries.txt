@@ -1,0 +1,30 @@
+mysql> use college;
+Database changed
+mysql> use college;
+Database changed
+mysql> show tables;
++-------------------+
+| Tables_in_college |
++-------------------+
+| course            |
+| department        |
+| employee          |
+| student           |
+| teacher           |
++-------------------+
+5 rows in set (0.00 sec)
+
+mysql> select * from student;
++--------+---------+-------+-------+----------+
+| rollno | name    | marks | grade | city     |
++--------+---------+-------+-------+----------+
+|    101 | Aman    |    78 | C     | Pune     |
+|    102 | Chethan |    65 | D     | Mumbai   |
+|    103 | Bhumi   |    98 | A     | Mumbai   |
+|    104 | Druv    |    12 | F     | Banglore |
+|    105 | Enamuel |    82 | B     | Banglore |
+|    106 | Farhan  |    93 | A     | Banglore |
++--------+---------+-------+-------+----------+
+6 rows in set (0.00 sec)
+
+mysql> notee;

@@ -1,0 +1,228 @@
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> INSERT INTO PRODUCT VALUES(1,'SHOE',500,3);
+Query OK, 1 row affected (0.03 sec)
+
+mysql> SELECT * FROM PRODUCT;
++-----+-------+--------+----------+
+| PID | PNAME | PRICE  | QUANTITY |
++-----+-------+--------+----------+
+|   1 | SHOE  | 500.00 |        3 |
++-----+-------+--------+----------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> INSERT INTO PRODUCT VALUES(2,'LIPSTICK',500,5);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> 
+mysql> 
+mysql> SELECT * FROM PRODUCT;
++-----+----------+--------+----------+
+| PID | PNAME    | PRICE  | QUANTITY |
++-----+----------+--------+----------+
+|   1 | SHOE     | 500.00 |        3 |
+|   2 | LIPSTICK | 500.00 |        5 |
++-----+----------+--------+----------+
+2 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> INSERT INTO PRODUCT VALUES(1,'SHOE',500,3);
+ERROR 1062 (23000): Duplicate entry '1' for key 'product.PRIMARY'
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> INSERT INTO PRODUCT VALUES(3,'SOCKS',100,3),
+    -> 				 (4,'JEWELS',1000,1);
+Query OK, 2 rows affected (0.03 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM PRODUCT;
++-----+----------+---------+----------+
+| PID | PNAME    | PRICE   | QUANTITY |
++-----+----------+---------+----------+
+|   1 | SHOE     |  500.00 |        3 |
+|   2 | LIPSTICK |  500.00 |        5 |
+|   3 | SOCKS    |  100.00 |        3 |
+|   4 | JEWELS   | 1000.00 |        1 |
++-----+----------+---------+----------+
+4 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> -- SYNTAX-2 ;
+mysql> -- INSERT TAB_NAME (COL_1,COL_2 ...... COL_N) VALUES (VAL_1, VAL_2 ... VAL_N);
+mysql> 
+mysql> 
+mysql> 
+mysql> INSERT INTO PRODUCT (PNAME,QUANTITY,PID,PRICE) VALUES ('BAT',2,5,200); 
+Query OK, 1 row affected (0.02 sec)
+
+mysql> 
+mysql> 
+mysql> SELECT * FROM PRODUCT;
++-----+----------+---------+----------+
+| PID | PNAME    | PRICE   | QUANTITY |
++-----+----------+---------+----------+
+|   1 | SHOE     |  500.00 |        3 |
+|   2 | LIPSTICK |  500.00 |        5 |
+|   3 | SOCKS    |  100.00 |        3 |
+|   4 | JEWELS   | 1000.00 |        1 |
+|   5 | BAT      |  200.00 |        2 |
++-----+----------+---------+----------+
+5 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> INSERT INTO PRODUCT (PID, PRICE, QUANTITY, PNAME) VALUES (6,100,1,'TOOTHPASTE'), 
+    -> 								(7,50,2,'KINDER JOY');
+Query OK, 2 rows affected (0.41 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM PRODUCT;
++-----+------------+---------+----------+
+| PID | PNAME      | PRICE   | QUANTITY |
++-----+------------+---------+----------+
+|   1 | SHOE       |  500.00 |        3 |
+|   2 | LIPSTICK   |  500.00 |        5 |
+|   3 | SOCKS      |  100.00 |        3 |
+|   4 | JEWELS     | 1000.00 |        1 |
+|   5 | BAT        |  200.00 |        2 |
+|   6 | TOOTHPASTE |  100.00 |        1 |
+|   7 | KINDER JOY |   50.00 |        2 |
++-----+------------+---------+----------+
+7 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> DESC PRODUCT;
++----------+--------------+------+-----+---------+----------------+
+| Field    | Type         | Null | Key | Default | Extra          |
++----------+--------------+------+-----+---------+----------------+
+| PID      | int          | NO   | PRI | NULL    | auto_increment |
+| PNAME    | varchar(10)  | NO   |     | NULL    |                |
+| PRICE    | decimal(7,2) | NO   |     | NULL    |                |
+| QUANTITY | int          | NO   |     | 100     |                |
++----------+--------------+------+-----+---------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> INSERT INTO PRODUCT(PRICE,PNAME) VALUES (80,'BIRYANI');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> 
+mysql> 
+mysql> SELECT * FROM PRODUCT;
++-----+------------+---------+----------+
+| PID | PNAME      | PRICE   | QUANTITY |
++-----+------------+---------+----------+
+|   1 | SHOE       |  500.00 |        3 |
+|   2 | LIPSTICK   |  500.00 |        5 |
+|   3 | SOCKS      |  100.00 |        3 |
+|   4 | JEWELS     | 1000.00 |        1 |
+|   5 | BAT        |  200.00 |        2 |
+|   6 | TOOTHPASTE |  100.00 |        1 |
+|   7 | KINDER JOY |   50.00 |        2 |
+|   8 | BIRYANI    |   80.00 |      100 |
++-----+------------+---------+----------+
+8 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> DESC STUDENT;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| SID     | int         | NO   | PRI | NULL    |       |
+| SNAME   | varchar(10) | NO   |     | NULL    |       |
+| PHONE   | bigint      | NO   | UNI | NULL    |       |
+| CID     | int         | NO   | MUL | NULL    |       |
+| BALANCE | int         | NO   |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> ALTER TABLE STUDENT
+    -> ADD GENDER ENUM('MALE' ,'FEMALE') NOT NULL;
+Query OK, 0 rows affected (0.46 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> ALTER TABLE STUDENT;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> DESC STUDENT;
++---------+-----------------------+------+-----+---------+-------+
+| Field   | Type                  | Null | Key | Default | Extra |
++---------+-----------------------+------+-----+---------+-------+
+| SID     | int                   | NO   | PRI | NULL    |       |
+| SNAME   | varchar(10)           | NO   |     | NULL    |       |
+| PHONE   | bigint                | NO   | UNI | NULL    |       |
+| CID     | int                   | NO   | MUL | NULL    |       |
+| BALANCE | int                   | NO   |     | NULL    |       |
+| GENDER  | enum('MALE','FEMALE') | NO   |     | NULL    |       |
++---------+-----------------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> ALTER TABLE STUDENT
+    -> DROP CID;
+ERROR 1828 (HY000): Cannot drop column 'CID': needed in a foreign key constraint 'student_ibfk_1'
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> CREATE TABLE PENTAGON
+    -> (GENDER ENUM('MALE','FEMALE') NOT NULL);
+Query OK, 0 rows affected (0.41 sec)
+
+mysql> DESC PENTAGON;
++--------+-----------------------+------+-----+---------+-------+
+| Field  | Type                  | Null | Key | Default | Extra |
++--------+-----------------------+------+-----+---------+-------+
+| GENDER | enum('MALE','FEMALE') | NO   |     | NULL    |       |
++--------+-----------------------+------+-----+---------+-------+
+1 row in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> INSERT INTO GENDER('MALE');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ''MALE')' at line 1
+mysql> INSERT INTO PENTAGON (GENDER) VALUES ('MALE');
+Query OK, 1 row affected (0.03 sec)
+
+mysql> SELECT * FROM PENTAGON;
++--------+
+| GENDER |
++--------+
+| MALE   |
++--------+
+1 row in set (0.00 sec)
+
+mysql> INSERT INTO PENTAGON (GENDER) VALUES ('OTHER');
+ERROR 1265 (01000): Data truncated for column 'GENDER' at row 1
+mysql> 
+mysql> 
+mysql> 
+mysql> INSERT INTO PENTAGON (GENDER) VALUES ('FEMALE');
+Query OK, 1 row affected (0.03 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> NOTEE;

@@ -1,0 +1,78 @@
+mysql> use company;
+Database changed
+mysql> 
+mysql> 
+mysql> select * from product;
++-----+------------+---------+----------+
+| PID | PNAME      | PRICE   | QUANTITY |
++-----+------------+---------+----------+
+|   1 | SHOE       |  500.00 |        3 |
+|   2 | LIPSTICK   |  500.00 |        5 |
+|   3 | SOCKS      |  100.00 |        3 |
+|   4 | JEWELS     | 1000.00 |        1 |
+|   5 | BAT        |  200.00 |        2 |
+|   6 | TOOTHPASTE |  100.00 |        1 |
+|   7 | KINDER JOY |   50.00 |        2 |
+|   8 | BIRYANI    |   80.00 |      100 |
++-----+------------+---------+----------+
+8 rows in set (0.72 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> UPDATE PRODUCT
+    -> SET PNAME = BIRYANI
+    -> WHERE PID = 1;
+ERROR 1054 (42S22): Unknown column 'BIRYANI' in 'field list'
+mysql> UPDATE PRODUCT
+    -> SET PNAME = 'BIRYANI'
+    -> WHERE PID = 1;
+Query OK, 1 row affected (0.49 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from product;
++-----+------------+---------+----------+
+| PID | PNAME      | PRICE   | QUANTITY |
++-----+------------+---------+----------+
+|   1 | BIRYANI    |  500.00 |        3 |
+|   2 | LIPSTICK   |  500.00 |        5 |
+|   3 | SOCKS      |  100.00 |        3 |
+|   4 | JEWELS     | 1000.00 |        1 |
+|   5 | BAT        |  200.00 |        2 |
+|   6 | TOOTHPASTE |  100.00 |        1 |
+|   7 | KINDER JOY |   50.00 |        2 |
+|   8 | BIRYANI    |   80.00 |      100 |
++-----+------------+---------+----------+
+8 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> UPDATE PRODUCT
+    -> SET PNAME = 'KABAB', PRICE = 90
+    -> WHERE PID = 5;
+Query OK, 1 row affected (0.36 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from product;
++-----+------------+---------+----------+
+| PID | PNAME      | PRICE   | QUANTITY |
++-----+------------+---------+----------+
+|   1 | BIRYANI    |  500.00 |        3 |
+|   2 | LIPSTICK   |  500.00 |        5 |
+|   3 | SOCKS      |  100.00 |        3 |
+|   4 | JEWELS     | 1000.00 |        1 |
+|   5 | KABAB      |   90.00 |        2 |
+|   6 | TOOTHPASTE |  100.00 |        1 |
+|   7 | KINDER JOY |   50.00 |        2 |
+|   8 | BIRYANI    |   80.00 |      100 |
++-----+------------+---------+----------+
+8 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> NOTEE

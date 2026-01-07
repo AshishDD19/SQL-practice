@@ -1,0 +1,44 @@
+mysql> 
+mysql> 
+mysql> select * from product;
++-----+------------+---------+----------+
+| PID | PNAME      | PRICE   | QUANTITY |
++-----+------------+---------+----------+
+|   1 | BIRYANI    |  500.00 |        3 |
+|   2 | LIPSTICK   |  500.00 |        5 |
+|   3 | SOCKS      |  100.00 |        3 |
+|   4 | JEWELS     | 1000.00 |        1 |
+|   5 | KABAB      |   90.00 |        2 |
+|   6 | TOOTHPASTE |  100.00 |        1 |
+|   7 | KINDER JOY |   50.00 |        2 |
+|   8 | BIRYANI    |   80.00 |      100 |
++-----+------------+---------+----------+
+8 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 	DELETE 
+    -> FROM PRODUCT
+    -> WHERE PID = 8;
+Query OK, 1 row affected (0.38 sec)
+
+mysql> select * from product;
++-----+------------+---------+----------+
+| PID | PNAME      | PRICE   | QUANTITY |
++-----+------------+---------+----------+
+|   1 | BIRYANI    |  500.00 |        3 |
+|   2 | LIPSTICK   |  500.00 |        5 |
+|   3 | SOCKS      |  100.00 |        3 |
+|   4 | JEWELS     | 1000.00 |        1 |
+|   5 | KABAB      |   90.00 |        2 |
+|   6 | TOOTHPASTE |  100.00 |        1 |
+|   7 | KINDER JOY |   50.00 |        2 |
++-----+------------+---------+----------+
+7 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> NOTEE

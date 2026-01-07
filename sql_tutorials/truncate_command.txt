@@ -1,0 +1,54 @@
+mysql> 
+mysql> 
+mysql> 
+mysql> select * from product;
++-----+------------+---------+----------+
+| PID | PNAME      | PRICE   | QUANTITY |
++-----+------------+---------+----------+
+|   1 | BIRYANI    |  500.00 |        3 |
+|   2 | LIPSTICK   |  500.00 |        5 |
+|   3 | SOCKS      |  100.00 |        3 |
+|   4 | JEWELS     | 1000.00 |        1 |
+|   5 | KABAB      |   90.00 |        2 |
+|   6 | TOOTHPASTE |  100.00 |        1 |
+|   7 | KINDER JOY |   50.00 |        2 |
++-----+------------+---------+----------+
+7 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> TRUNCATE TABLE PRODUCT;
+Query OK, 0 rows affected (0.46 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> select * from product;
+Empty set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> DESC PRODUCT;
++----------+--------------+------+-----+---------+----------------+
+| Field    | Type         | Null | Key | Default | Extra          |
++----------+--------------+------+-----+---------+----------------+
+| PID      | int          | NO   | PRI | NULL    | auto_increment |
+| PNAME    | varchar(10)  | NO   |     | NULL    |                |
+| PRICE    | decimal(7,2) | NO   |     | NULL    |                |
+| QUANTITY | int          | NO   |     | 100     |                |
++----------+--------------+------+-----+---------+----------------+
+4 rows in set (0.31 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> NOTEE

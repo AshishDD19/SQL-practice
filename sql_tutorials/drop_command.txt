@@ -1,0 +1,54 @@
+mysql> 
+mysql> 
+mysql> 
+mysql> DROP TABLE PRODUCT;
+Query OK, 0 rows affected (0.51 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> select * from product;
+ERROR 1146 (42S02): Table 'company.product' doesn't exist
+mysql> 
+mysql> 
+mysql> 
+mysql> SHOW TABLES;
++-------------------+
+| Tables_in_company |
++-------------------+
+| bank              |
+| branch            |
+| customer_data     |
+| faculty           |
+| pentagon          |
+| student           |
++-------------------+
+6 rows in set (0.17 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> DESC PRODUCT;
+ERROR 1146 (42S02): Table 'company.product' doesn't exist
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> DROP DATABASE COMPANY;
+Query OK, 6 rows affected (0.69 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> USE COMPANY;
+ERROR 1049 (42000): Unknown database 'company'
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> NOTEE;

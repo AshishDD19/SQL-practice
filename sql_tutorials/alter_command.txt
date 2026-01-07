@@ -1,0 +1,291 @@
+mysql> use company
+Database changed
+mysql> show tables;
++-------------------+
+| Tables_in_company |
++-------------------+
+| bank              |
+| branch            |
+| customer_data     |
+| faculty           |
+| product           |
+| student           |
++-------------------+
+6 rows in set (0.14 sec)
+
+mysql> desc product;
++----------+--------------+------+-----+---------+-------+
+| Field    | Type         | Null | Key | Default | Extra |
++----------+--------------+------+-----+---------+-------+
+| PID      | int          | NO   | PRI | NULL    |       |
+| PNAME    | varchar(10)  | NO   |     | NULL    |       |
+| PRICE    | decimal(7,2) | NO   |     | NULL    |       |
+| QUANTITY | int          | NO   |     | 100     |       |
++----------+--------------+------+-----+---------+-------+
+4 rows in set (0.09 sec)
+
+mysql> alter table PID
+    -> modify PID int not null AUTOINCREMENT;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'AUTOINCREMENT' at line 2
+mysql> alter table PID
+    -> modify PID int not null AUTO_INCREMENT;
+ERROR 1146 (42S02): Table 'company.pid' doesn't exist
+mysql> alter table product
+    -> modify PID int not null AUTO_INCREMENT;
+Query OK, 0 rows affected (0.90 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc product;
++----------+--------------+------+-----+---------+----------------+
+| Field    | Type         | Null | Key | Default | Extra          |
++----------+--------------+------+-----+---------+----------------+
+| PID      | int          | NO   | PRI | NULL    | auto_increment |
+| PNAME    | varchar(10)  | NO   |     | NULL    |                |
+| PRICE    | decimal(7,2) | NO   |     | NULL    |                |
+| QUANTITY | int          | NO   |     | 100     |                |
++----------+--------------+------+-----+---------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> desc bank;
++---------------------+--------------+------+-----+---------+-------+
+| Field               | Type         | Null | Key | Default | Extra |
++---------------------+--------------+------+-----+---------+-------+
+| ACCOUNT_NUMBER      | int          | NO   | PRI | NULL    |       |
+| ACCOUNT_HOLDER_NAME | varchar(10)  | NO   |     | NULL    |       |
+| CODE                | varchar(20)  | NO   | UNI | NULL    |       |
+| B_NAME              | varchar(10)  | NO   |     | NULL    |       |
+| BID                 | int unsigned | YES  | MUL | NULL    |       |
++---------------------+--------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> alter table bank
+    -> drop PRIMARY KEY;
+Query OK, 0 rows affected (0.61 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc bank;
++---------------------+--------------+------+-----+---------+-------+
+| Field               | Type         | Null | Key | Default | Extra |
++---------------------+--------------+------+-----+---------+-------+
+| ACCOUNT_NUMBER      | int          | NO   |     | NULL    |       |
+| ACCOUNT_HOLDER_NAME | varchar(10)  | NO   |     | NULL    |       |
+| CODE                | varchar(20)  | NO   | PRI | NULL    |       |
+| B_NAME              | varchar(10)  | NO   |     | NULL    |       |
+| BID                 | int unsigned | YES  | MUL | NULL    |       |
++---------------------+--------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> desc product;
++----------+--------------+------+-----+---------+----------------+
+| Field    | Type         | Null | Key | Default | Extra          |
++----------+--------------+------+-----+---------+----------------+
+| PID      | int          | NO   | PRI | NULL    | auto_increment |
+| PNAME    | varchar(10)  | NO   |     | NULL    |                |
+| PRICE    | decimal(7,2) | NO   |     | NULL    |                |
+| QUANTITY | int          | NO   |     | 100     |                |
++----------+--------------+------+-----+---------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> alter table product
+    -> drop primary key;
+ERROR 1075 (42000): Incorrect table definition; there can be only one auto column and it must be defined as a key
+mysql> desc branch;
++-----------+--------------+------+-----+---------+-------+
+| Field     | Type         | Null | Key | Default | Extra |
++-----------+--------------+------+-----+---------+-------+
+| BID       | int unsigned | NO   | PRI | NULL    |       |
+| BNAME     | char(10)     | NO   |     | NULL    |       |
+| AREA      | varchar(20)  | YES  | UNI | NULL    |       |
+| IFSC_CODE | varchar(20)  | NO   | UNI | NULL    |       |
++-----------+--------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> alter table branch
+    -> drop primary key;
+ERROR 1553 (HY000): Cannot drop index 'PRIMARY': needed in a foreign key constraint
+mysql> desc bank;
++---------------------+--------------+------+-----+---------+-------+
+| Field               | Type         | Null | Key | Default | Extra |
++---------------------+--------------+------+-----+---------+-------+
+| ACCOUNT_NUMBER      | int          | NO   |     | NULL    |       |
+| ACCOUNT_HOLDER_NAME | varchar(10)  | NO   |     | NULL    |       |
+| CODE                | varchar(20)  | NO   | PRI | NULL    |       |
+| B_NAME              | varchar(10)  | NO   |     | NULL    |       |
+| BID                 | int unsigned | YES  | MUL | NULL    |       |
++---------------------+--------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> 
+mysql> -- to drop default constraint;
+mysql> 
+mysql> desc student;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| SID     | int         | NO   | PRI | NULL    |       |
+| SNAME   | varchar(10) | NO   |     | NULL    |       |
+| PHONE   | bigint      | NO   | UNI | NULL    |       |
+| CID     | int         | NO   | MUL | NULL    |       |
+| BALANCE | int         | NO   |     | 1000    |       |
++---------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> 
+mysql> alter table student
+    -> alter column BALANCE 
+    -> drop default;
+Query OK, 0 rows affected (0.45 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| SID     | int         | NO   | PRI | NULL    |       |
+| SNAME   | varchar(10) | NO   |     | NULL    |       |
+| PHONE   | bigint      | NO   | UNI | NULL    |       |
+| CID     | int         | NO   | MUL | NULL    |       |
+| BALANCE | int         | NO   |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> -- TO DROP AUTO_INCREMENT;
+mysql> 
+mysql> desc customer;
+ERROR 1146 (42S02): Table 'company.customer' doesn't exist
+mysql> desc customer_data;
++---------+-----------------------+------+-----+---------+----------------+
+| Field   | Type                  | Null | Key | Default | Extra          |
++---------+-----------------------+------+-----+---------+----------------+
+| CID     | int                   | NO   | PRI | NULL    | auto_increment |
+| CNAME   | varchar(10)           | NO   |     | NULL    |                |
+| ADDRESS | varchar(10)           | NO   |     | NULL    |                |
+| PHONE   | bigint                | NO   | UNI | NULL    |                |
+| BALANCE | decimal(7,2)          | NO   |     | 100.00  |                |
+| GENDER  | enum('MALE','FEMALE') | NO   |     | NULL    |                |
+| SID     | int                   | YES  | MUL | NULL    |                |
++---------+-----------------------+------+-----+---------+----------------+
+7 rows in set (0.00 sec)
+
+mysql> desc product;
++----------+--------------+------+-----+---------+----------------+
+| Field    | Type         | Null | Key | Default | Extra          |
++----------+--------------+------+-----+---------+----------------+
+| PID      | int          | NO   | PRI | NULL    | auto_increment |
+| PNAME    | varchar(10)  | NO   |     | NULL    |                |
+| PRICE    | decimal(7,2) | NO   |     | NULL    |                |
+| QUANTITY | int          | NO   |     | 100     |                |
++----------+--------------+------+-----+---------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> alter tablet product
+    -> modify PID int not null auto_increment;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'tablet product
+modify PID int not null auto_increment' at line 1
+mysql> alter table product
+    -> modify PID int not null auto_increment;
+Query OK, 0 rows affected (0.29 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc product;
++----------+--------------+------+-----+---------+----------------+
+| Field    | Type         | Null | Key | Default | Extra          |
++----------+--------------+------+-----+---------+----------------+
+| PID      | int          | NO   | PRI | NULL    | auto_increment |
+| PNAME    | varchar(10)  | NO   |     | NULL    |                |
+| PRICE    | decimal(7,2) | NO   |     | NULL    |                |
+| QUANTITY | int          | NO   |     | 100     |                |
++----------+--------------+------+-----+---------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> alter tablet product
+    -> \c
+mysql> alter table product
+    -> modify PID int not null;
+Query OK, 0 rows affected (0.28 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc product;
++----------+--------------+------+-----+---------+-------+
+| Field    | Type         | Null | Key | Default | Extra |
++----------+--------------+------+-----+---------+-------+
+| PID      | int          | NO   | PRI | NULL    |       |
+| PNAME    | varchar(10)  | NO   |     | NULL    |       |
+| PRICE    | decimal(7,2) | NO   |     | NULL    |       |
+| QUANTITY | int          | NO   |     | 100     |       |
++----------+--------------+------+-----+---------+-------+
+4 rows in set (0.10 sec)
+
+mysql> alter table product
+    -> modify PID int not null auto_increment;
+Query OK, 0 rows affected (0.12 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc product;
++----------+--------------+------+-----+---------+----------------+
+| Field    | Type         | Null | Key | Default | Extra          |
++----------+--------------+------+-----+---------+----------------+
+| PID      | int          | NO   | PRI | NULL    | auto_increment |
+| PNAME    | varchar(10)  | NO   |     | NULL    |                |
+| PRICE    | decimal(7,2) | NO   |     | NULL    |                |
+| QUANTITY | int          | NO   |     | 100     |                |
++----------+--------------+------+-----+---------+----------------+
+4 rows in set (0.10 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> -- TO DROP OTHER CONSTRAINTS (UNIQUE,CHECK, FOREIGN KEY)
+mysql> 
+mysql> 
+mysql> 
+mysql> USE INFORMATION_SCHEMA;
+Database changed
+mysql> SELECT * FROM TABLE_CONSTRANITS;
+ERROR 1109 (42S02): Unknown table 'TABLE_CONSTRANITS' in information_schema
+mysql> SELECT * FROM TABLE_CONSTRAINTS;
+
+
+mysql> 
+mysql> 
+mysql> 
+mysql> USE COMPANY;
+Database changed
+mysql> DESC FACULTY
+    -> ;
++--------+--------------+------+-----+---------+-------+
+| Field  | Type         | Null | Key | Default | Extra |
++--------+--------------+------+-----+---------+-------+
+| FID    | int unsigned | NO   | PRI | NULL    |       |
+| FNAME  | varchar(10)  | NO   |     | NULL    |       |
+| GENDER | varchar(10)  | NO   |     | NULL    |       |
+| BRANCH | varchar(10)  | NO   |     | NULL    |       |
+| PHONE  | bigint       | NO   | UNI | NULL    |       |
+| SALARY | decimal(7,2) | NO   |     | NULL    |       |
++--------+--------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> ALTER TABLE FACULTY
+    -> DROP CONSTRAINT PHONE;
+Query OK, 0 rows affected (0.44 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> DESC FACULTY;
++--------+--------------+------+-----+---------+-------+
+| Field  | Type         | Null | Key | Default | Extra |
++--------+--------------+------+-----+---------+-------+
+| FID    | int unsigned | NO   | PRI | NULL    |       |
+| FNAME  | varchar(10)  | NO   |     | NULL    |       |
+| GENDER | varchar(10)  | NO   |     | NULL    |       |
+| BRANCH | varchar(10)  | NO   |     | NULL    |       |
+| PHONE  | bigint       | NO   |     | NULL    |       |
+| SALARY | decimal(7,2) | NO   |     | NULL    |       |
++--------+--------------+------+-----+---------+-------+
+6 rows in set (0.00 sec)
+
+mysql> notee;

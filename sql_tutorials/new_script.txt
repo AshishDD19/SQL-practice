@@ -1,0 +1,77 @@
+mysql> 
+mysql> 
+mysql> 
+mysql> USE AMAZON;
+Database changed
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> SHOW TABLES;
+Empty set (0.00 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> CREATE TABLE EMP
+    -> (EID INT NOT NULL PRIMARY KEY,
+    -> FNAME VARCHAR(20) NOT NULL,
+    -> LNAME VARCHAR(20) NOT NULL,
+    -> DOB DATE NOT NULL,
+    -> GENDER ENUM('M','F','O') NOT NULL,
+    -> JOB VARCHAR(20) NOT NULL,
+    -> MGR INT NULL,
+    -> DOJ DATE NOT NULL,
+    -> SAL DECIMAL(10,2) NOT NULL,
+    -> COMM DECIMAL(10,2) NULL,
+    -> DNO INT NULL,
+    -> CID INT NULL);
+Query OK, 0 rows affected (0.42 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> 
+mysql> select * from EMP;
+Empty set (0.00 sec)
+
+mysql> DESC EMP;
++--------+-------------------+------+-----+---------+-------+
+| Field  | Type              | Null | Key | Default | Extra |
++--------+-------------------+------+-----+---------+-------+
+| EID    | int               | NO   | PRI | NULL    |       |
+| FNAME  | varchar(20)       | NO   |     | NULL    |       |
+| LNAME  | varchar(20)       | NO   |     | NULL    |       |
+| DOB    | date              | NO   |     | NULL    |       |
+| GENDER | enum('M','F','O') | NO   |     | NULL    |       |
+| JOB    | varchar(20)       | NO   |     | NULL    |       |
+| MGR    | int               | YES  |     | NULL    |       |
+| DOJ    | date              | NO   |     | NULL    |       |
+| SAL    | decimal(10,2)     | NO   |     | NULL    |       |
+| COMM   | decimal(10,2)     | YES  |     | NULL    |       |
+| DNO    | int               | YES  |     | NULL    |       |
+| CID    | int               | YES  |     | NULL    |       |
++--------+-------------------+------+-----+---------+-------+
+12 rows in set (0.00 sec)
+
+
+INSERT INTO EMP  VALUES
+(1701, 'RAHUL', 'MUKARJEE', '1991-02-19', 'M', 'MANAGER', 1702, '2017-04-17', 100000, NULL, 111, NULL),
+(1702, 'SAMEER', 'KHAN', '1995-04-20', 'M', 'MANAGER', 2001, '2017-07-07', 90000, NULL, 110, NULL),
+(1801, 'JAHNAVI', 'NAIK', '1996-04-11', 'F', 'DISPATCHER', 1702, '2020-02-15', 450000, 1000, 110, NULL),
+(1901, 'SHIVANI', 'RAI', '1998-11-07', 'F', 'TESTER', 2201, '2019-12-12', 450000, NULL, 113, 502),
+(1902, 'ABHIJIT', 'GOWDA', '1997-12-25', 'M', 'DISPATCHER', 1702, '2019-02-28', 50000, NULL, 110, 505),
+(1903, 'KARAN', 'BHAT', '1997-12-26', 'M', 'SALESMAN', 1701, '2019-12-26', 45000, NULL, 111, 506),
+(2001, 'MURALI', 'KRISHNAN', '1998-06-08', 'M', 'DISPATCHER', 2201, '2020-03-15', 45000, 1000, 110, NULL),
+(2002, 'DHARANI', 'PATIL', '1998-11-10', 'F', 'DEVELOPER', 2001, '2021-06-20', 30000, 3000, 113, NULL),
+(2101, 'RASHMI', 'GOWDA', '1995-10-03', 'F', 'SALESMAN', 1701,'2021-01-02', 45000, 3000, 111, NULL),
+(2102, 'FARIYA', 'TAJ', '1999-01-03', 'F', 'DEVELOPER', 2001, '2021-03-01', 32000, 3600, 113, NULL),
+(2103, 'PRIYA', 'SHETTY', '1998-03-20', 'F', 'ACCOUNTANT', 2001, '2021-05-01', 32000, 3600, 112, NULL),
+(2104, 'AMAN', 'RAI', '1998-08-15', 'M', 'SALESMAN', 1701, '2021-12-26', 40000, NULL, 111, NULL),
+(2201, 'KIRAN', 'RAJ', '1999-09-21', 'M', 'ACCOUNTANT', NULL, '2022-08-28', 30000, 3600, 115, 503);
+
+
+
+
+

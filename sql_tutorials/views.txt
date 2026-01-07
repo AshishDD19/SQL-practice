@@ -1,0 +1,5 @@
+VIEWS 
+
+SYNTAX :
+
+CREATE VIEW tab_name AS (SELECT statement)
